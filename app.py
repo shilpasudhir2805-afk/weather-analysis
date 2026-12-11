@@ -1,9 +1,8 @@
-import os
+import psycopg2
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 
 app = Flask(__name__)
-
 
 @app.route("/")
 def home():
@@ -16,6 +15,27 @@ def login():
 
 @app.route("/signup", methods=["POST", "GET"])
 def signup():
+
+    if request.method == "POST":
+        con= psycopg2.connect("postgresql://db1_795b_user:gPFJengQO7U7liVdfDQl3sh23bYt2Afd@dpg-dcd4v7kipgvc73a9ud20-a/db1_795b")
+
+        cur=con.cursor()
+        username = request.form["username"]
+        password = request.form["password"]
+        cur.execute("""
+        INSERT INTO users (username, password)
+        VALUES (%s, %s)
+        """, (username, password))
+
+        con.commit()
+
+
+        cur.close()
+        con.close()
+    
+
+     
+        return redirect(url_for("login"))
     return render_template("signup.html")
 
 
