@@ -1,4 +1,6 @@
+from psycopg import rows
 import psycopg2
+import psycopg
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 
@@ -10,6 +12,24 @@ def home():
 
 @app.route("/login", methods=["POST", "GET"])
 def login():
+    if request.method == "POST":
+        a=request.form["username"]
+        b=request.form["password"]
+        conn = psycopg.connect("postgresql://db1_795b_user:gPFJengQO7U7liVdfDQl3sh23bYt2Afd@dpg-dcd4v7kipgvc73a9ud20-a.virginia-postgres.render.com/db1_795b")
+        cur = conn.cursor()
+
+        cur.execute("SELECT * FROM users where username = %s and password =%s  ",(a,b))
+
+        rows = cur.fetchone()
+
+        if rows:
+            return render_template("dashboard.html")
+        else:
+            return redirect(url_for("home"))
+
+        cur.close()
+        conn.close()
+
     return render_template("index.html")
 
 

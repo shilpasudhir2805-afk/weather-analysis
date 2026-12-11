@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #243b55;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #243b55;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            flex: 1;
+            min-width: 180px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 25px;
+            font-weight: bold;
+            color: #243b55;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        .chart {
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2 style="color:white;">Data Dashboard</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/contact">Contact</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p>250</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <p>₹50,000</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Score</h3>
+                <p>85%</p>
+            </div>
+
+            <div class="card">
+                <h3>Active Users</h3>
+                <p>120</p>
+            </div>
+        </div>
+
+        <h2>Student Details</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Score</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Arun</td>
+                <td>Computer Science</td>
+                <td>90</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Priya</td>
+                <td>Information Technology</td>
+                <td>85</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Rahul</td>
+                <td>Data Science</td>
+                <td>80</td>
+            </tr>
+        </table>
+
+        <div class="chart">
+            <h2>Performance Analysis</h2>
+            <p>Student performance data can be displayed here using Chart.js.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Data Analysis Dashboard
+    </footer>
+
+</body>
+</html>
