@@ -1,4 +1,4 @@
-from psycopg import rows
+from psycopg 
 import psycopg2
 import psycopg
 from functools import wraps
